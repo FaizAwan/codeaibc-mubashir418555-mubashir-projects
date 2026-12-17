@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobi 3D School Projects</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/TransformControls.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="project-info">
+            <input type="text" id="project-name" placeholder="Project Name" aria-label="Project name">
+        </div>
+        <nav class="top-actions">
+            <button id="save-btn" class="icon-btn" aria-label="Save project">💾</button>
+            <button id="open-btn" class="icon-btn" aria-label="Open project">📂</button>
+            <button id="undo-btn" class="icon-btn" aria-label="Undo">↶</button>
+            <button id="redo-btn" class="icon-btn" aria-label="Redo">↷</button>
+            <button id="screenshot-btn" class="icon-btn" aria-label="Screenshot">📷</button>
+            <button id="present-btn" class="icon-btn" aria-label="Present mode">▶️</button>
+            <button id="daynight-btn" class="icon-btn" aria-label="Toggle day/night">🌞/🌙</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <aside class="panel left-panel" aria-label="Elements library">
+            <input type="search" id="search-lib" placeholder="Search…" aria-label="Search library">
+            <div id="library">
+                <section class="category" data-category="buildings">
+                    <h2>Buildings</h2>
+                    <div class="item" draggable="true" data-type="building" data-name="School Building">🏫</div>
+                    <div class="item" draggable="true" data-type="building" data-name="House">🏠</div>
+                    <div class="item" draggable="true" data-type="building" data-name="Hospital">🏥</div>
+                </section>
+                <section class="category" data-category="nature">
+                    <h2>Nature</h2>
+                    <div class="item" draggable="true" data-type="nature" data-name="Tree">🌳</div>
+                    <div class="item" draggable="true" data-type="nature" data-name="Bush">🌿</div>
+                    <div class="item" draggable="true" data-type="nature" data-name="Flower">🌸</div>
+                </section>
+                <section class="category" data-category="vehicles">
+                    <h2>Transport</h2>
+                    <div class="item" draggable="true" data-type="vehicle" data-name="Car">🚗</div>
+                    <div class="item" draggable="true" data-type="vehicle" data-name="Bus">🚌</div>
+                </section>
+                <!-- More categories can be added similarly -->
+            </div>
+        </aside>
+
+        <section class="canvas-container" aria-label="3D workspace">
+            <canvas id="scene-canvas"></canvas>
+        </section>
+
+        <aside class="panel right-panel" aria-label="Item settings">
+            <h2 id="selected-name">No selection</h2>
+            <label>
+                Size
+                <input type="range" id="size-range" min="0.5" max="3" step="0.1" value="1" disabled>
+            </label>
+            <label>
+                Rotation
+                <input type="range" id="rot-y-range" min="0" max="6.28" step="0.01" value="0" disabled>
+            </label>
+            <label>
+                Color
+                <input type="color" id="color-picker" disabled>
+            </label>
+            <button id="delete-btn" disabled>Delete</button>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        Created by Muhammad Mubashir Ameen Sanjrani Baloch
+    </footer>
+</body>
+</html>
